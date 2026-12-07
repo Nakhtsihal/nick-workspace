@@ -20,3 +20,14 @@ def test_json_formatter():
         "level": "INFO",
         "message": "App is running"
     }
+
+def test_json_preserves_structured_message():
+    message = {
+        "action": "rule_checked",
+        "rules": ["rule_1", "rule_2"],
+    }
+    formatter = JsonFormatter()
+    timestamp = datetime(2026, 12, 6, 14, 0, 0)
+    log = formatter.format(timestamp, LogLevel.INFO, message)
+    data = json.loads(log)
+    assert data["message"] == message
