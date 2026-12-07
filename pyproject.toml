@@ -1,0 +1,23 @@
+[project]
+name = "simple-logger-workspace"
+version = "0.1.0"
+description = "Workspace for developing and testing simple-logger"
+readme = "README.md"
+authors = [
+    { name = "Nick Nakhtsihal", email = "nakhtsihal@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = ["simple-logger"]
+
+[tool.uv.sources]
+simple-logger = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "src/simple_logger",
+]
