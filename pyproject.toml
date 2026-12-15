@@ -20,4 +20,5 @@ dev = [
 [tool.uv.workspace]
 members = [
     "src/simple_logger",
+    "src/logger_metrics"
 ]

@@ -1,13 +1,17 @@
 [project]
 name = "simple-logger"
-version = "0.1.0"
+version = "0.2.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
     { name = "Nick Nakhtsihal", email = "nakhtsihal@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "opentelemetry-api>=1.46.1",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+    "opentelemetry-sdk>=1.46.1",
+]
 
 
 [build-system]
