@@ -1,13 +1,13 @@
 # Simple Logger Workspace
 
-A Python observability workspace providing centralized logging
-and application metrics.
+A Python observability workspace providing centralized logging,
+application metrics, and distributed tracing.
 
 ## Packages
 
 | Package | Version | Description |
 | --- | --- | --- |
-| simple-logger | 0.2.0 | Structured logging and OpenTelemetry integration |
+| simple-logger | 0.3.0 | Structured logging and OpenTelemetry logging and tracing |
 | logger-metrics | 0.1.0 | Prometheus metrics and HTTP exporter |
 
 ## Requirements
@@ -33,6 +33,7 @@ simple-logger/
 ├── example.py
 ├── metrics_example.py
 ├── otel_example.py
+├── tracing_example.py
 ├── pyproject.toml
 └── uv.lock
 ```
@@ -59,8 +60,23 @@ OpenTelemetry logging:
 uv run python otel_example.py
 ```
 
-The OpenTelemetry example requires a running OTLP endpoint
-at http://localhost:4318/v1/logs.
+OpenTelemetry tracing:
+
+```bash
+uv run python tracing_example.py
+```
+
+The tracing example demonstrates nested spans, parent-child
+relationships, and operation duration measurement.
+
+## OpenTelemetry Endpoints
+
+The OpenTelemetry examples require a running OTLP HTTP endpoint.
+
+| Signal | Endpoint | Grafana Data Source |
+| --- | --- | --- |
+| Logs | http://localhost:4318/v1/logs | Loki |
+| Traces | http://localhost:4318/v1/traces | Tempo |
 
 ## Testing
 

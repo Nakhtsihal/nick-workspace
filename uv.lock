@@ -391,7 +391,7 @@ wheels = [
 
 [[package]]
 name = "simple-logger"
-version = "0.2.0"
+version = "0.3.0"
 source = { editable = "src/simple_logger" }
 dependencies = [
     { name = "opentelemetry-api" },
