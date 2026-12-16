@@ -1,8 +1,6 @@
 # simple-logger
 
-A lightweight Python observability package with configurable logging
-severity levels, text and JSON formatting, and OpenTelemetry logging
-and tracing integration.
+A lightweight Python observability package with configurable logging severity levels, text and JSON formatting, and OpenTelemetry logging and tracing integration.
 
 ## Features
 
@@ -16,6 +14,7 @@ and tracing integration.
 - Nested spans and automatic context propagation
 - Operation duration measurement
 - Batched OTLP HTTP trace export
+- Optional automatic asynchronous AWS SDK instrumentation
 
 ## Requirements
 
@@ -24,11 +23,19 @@ and tracing integration.
 
 ## Installation
 
-Install directly from GitHub:
+Install directly from GitHub in an external consumer project:
 
 ```bash
 uv add "simple-logger @ git+https://github.com/Nakhtsihal/simple-logger.git#subdirectory=src/simple_logger"
 ```
+
+For AWS instrumentation, install with the optional `aws` extra:
+
+```bash
+uv add "simple-logger[aws] @ git+https://github.com/Nakhtsihal/simple-logger.git#subdirectory=src/simple_logger"
+```
+
+Inside the simple-logger workspace, use `uv sync --all-packages --all-extras` instead.
 
 ## Basic Usage
 
@@ -52,8 +59,7 @@ Messages below the configured minimum level are ignored.
 
 TextFormatter produces human-readable console output.
 
-JsonFormatter produces structured JSON output containing
-the timestamp, severity level, and message.
+JsonFormatter produces structured JSON output containing the timestamp, severity level, and message.
 
 ## OpenTelemetry Logging
 
@@ -79,16 +85,13 @@ finally:
     logger.shutdown()
 ```
 
-The backend exports log records using OTLP over HTTP.
-BatchLogRecordProcessor handles batched export.
+The backend exports log records using OTLP over HTTP. BatchLogRecordProcessor handles batched export.
 
-The shutdown method flushes pending records and shuts down
-the OpenTelemetry provider.
+The shutdown method flushes pending records and shuts down the OpenTelemetry provider.
 
 ## OpenTelemetry Tracing
 
-The tracing backend measures operation durations and captures
-relationships between operations within a trace.
+The tracing backend measures operation durations and captures relationships between operations within a trace.
 
 ```python
 from time import sleep
@@ -126,18 +129,13 @@ main
 
 Each span contains a unique span ID and a trace ID.
 
-Nested spans share the same trace ID and reference their
-parent span through the parent span ID.
+Nested spans share the same trace ID and reference their parent span through the parent span ID.
 
-The start_span method creates an active span using
-start_as_current_span, enabling automatic context propagation
-within nested operations.
+The start_span method creates an active span using start_as_current_span, enabling automatic context propagation within nested operations.
 
 Spans are automatically ended when their context managers exit.
 
 ### Trace Export
-
-The tracing backend uses the following OpenTelemetry components:
 
 | Component | Responsibility |
 | --- | --- |
@@ -147,10 +145,46 @@ The tracing backend uses the following OpenTelemetry components:
 | BatchSpanProcessor | Batches completed spans for export |
 | OTLPSpanExporter | Sends spans to an OTLP HTTP endpoint |
 
-The shutdown method flushes pending spans and shuts down
-the TracerProvider.
+The shutdown method flushes pending spans and shuts down the TracerProvider. Call shutdown after all span context managers have exited.
 
-Call shutdown after all span context managers have exited.
+## AWS Instrumentation
+
+Automatic instrumentation of asynchronous AWS SDK calls is available through AiobotocoreInstrumentor. It is disabled by default and requires the optional `aws` extra.
+
+```python
+from simple_logger.tracing import OpenTelemetryTracingBackend
+
+backend = OpenTelemetryTracingBackend(
+    service_name="my-aws-service",
+    endpoint="http://localhost:4318/v1/traces",
+    instrument_aws=True,
+)
+
+try:
+    with backend.start_span("aws-workflow"):
+        # Execute asynchronous AWS SDK operations here.
+        pass
+finally:
+    backend.shutdown()
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| service_name | str | Service name attached to exported traces |
+| endpoint | str | OTLP HTTP trace endpoint |
+| instrument_aws | bool | Enables AWS instrumentation; defaults to False |
+
+The backend connects the instrumentor to its existing TracerProvider. Supported asynchronous AWS SDK calls automatically create spans with operation names, durations, and available request metadata. For example, an SQS workflow can produce:
+
+```text
+aws-workflow
+├── STS.AssumeRole
+├── SQS.CreateQueue
+├── SQS.SendMessage
+└── SQS.ReceiveMessage
+```
+
+AWS instrumentation applies at the process level. Use one active AWS-instrumented tracing backend per process. Shutdown disables instrumentation before shutting down the TracerProvider. Complete AWS operations and exit all span context managers before calling shutdown.
 
 ## Local Grafana Environment
 
@@ -182,8 +216,7 @@ Select Tempo and run the following TraceQL query:
 { resource.service.name = "my-service" }
 ```
 
-Select a trace to inspect its span hierarchy, individual
-operation durations, and execution timeline.
+Select a trace to inspect its span hierarchy, individual operation durations, and execution timeline. For the AWS example, use the service name `my-aws-service` instead.
 
 ## Architecture
 
@@ -193,7 +226,7 @@ operation durations, and execution timeline.
 | levels.py | Logging severity levels |
 | formatters.py | Text and JSON formatting |
 | otel.py | OpenTelemetry log provider, severity mapping, and OTLP log export |
-| tracing.py | OpenTelemetry tracer provider, span creation, context management, and OTLP trace export |
+| tracing.py | Tracer provider, span creation, context management, OTLP trace export, and optional AWS instrumentation |
 | __init__.py | Public package exports |
 
 ## Testing
@@ -201,7 +234,7 @@ operation durations, and execution timeline.
 Run from the workspace root:
 
 ```bash
-uv run --all-packages python -m pytest -v tests
+uv run --all-packages --all-extras python -m pytest -v tests
 ```
 
 Tracing tests cover:
@@ -212,6 +245,8 @@ Tracing tests cover:
 - Unique span IDs
 - Parent-child span relationships
 - Active span context
+- AWS instrumentation disabled by default
+- AWS instrumentor initialization and provider delegation
+- AWS instrumentation cleanup on shutdown
 
-The unit tests do not require a running Grafana instance
-or an external OTLP endpoint.
+The unit tests do not require a running Grafana instance or an external OTLP endpoint.

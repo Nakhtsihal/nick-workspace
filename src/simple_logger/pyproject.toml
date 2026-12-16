@@ -1,6 +1,6 @@
 [project]
 name = "simple-logger"
-version = "0.3.0"
+version = "0.4.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
@@ -11,6 +11,12 @@ dependencies = [
     "opentelemetry-api>=1.46.1",
     "opentelemetry-exporter-otlp-proto-http>=1.46.1",
     "opentelemetry-sdk>=1.46.1",
+]
+
+[project.optional-dependencies]
+aws = [
+    "aiobotocore>=2.25.1",
+    "opentelemetry-instrumentation-botocore>=0.62b0",
 ]
 
 

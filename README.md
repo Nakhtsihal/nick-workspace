@@ -1,13 +1,12 @@
 # Simple Logger Workspace
 
-A Python observability workspace providing centralized logging,
-application metrics, and distributed tracing.
+A Python observability workspace providing centralized logging, application metrics, and distributed tracing.
 
 ## Packages
 
 | Package | Version | Description |
 | --- | --- | --- |
-| simple-logger | 0.3.0 | Structured logging and OpenTelemetry logging and tracing |
+| simple-logger | 0.4.0 | Structured logging, OpenTelemetry logging and tracing, optional AWS instrumentation |
 | logger-metrics | 0.1.0 | Prometheus metrics and HTTP exporter |
 
 ## Requirements
@@ -20,6 +19,12 @@ application metrics, and distributed tracing.
 
 ```bash
 uv sync --all-packages
+```
+
+Include optional AWS dependencies:
+
+```bash
+uv sync --all-packages --all-extras
 ```
 
 ## Project Structure
@@ -66,8 +71,11 @@ OpenTelemetry tracing:
 uv run python tracing_example.py
 ```
 
-The tracing example demonstrates nested spans, parent-child
-relationships, and operation duration measurement.
+The tracing example demonstrates nested spans, parent-child relationships, and operation duration measurement.
+
+## AWS Instrumentation
+
+The tracing backend supports optional automatic tracing of asynchronous AWS SDK calls through AiobotocoreInstrumentor. Enable it with `instrument_aws=True` after installing the AWS dependencies. See the package documentation for usage and lifecycle details.
 
 ## OpenTelemetry Endpoints
 
@@ -81,7 +89,7 @@ The OpenTelemetry examples require a running OTLP HTTP endpoint.
 ## Testing
 
 ```bash
-uv run --all-packages python -m pytest -v
+uv run --all-packages --all-extras python -m pytest -v
 ```
 
 ## Package Documentation
