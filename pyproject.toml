@@ -11,12 +11,14 @@ dependencies = [
     "nick-logger",
     "nick-metrics",
     "nick-tracers",
+    "nick-profiler",
 ]
 
 [tool.uv.sources]
 nick-logger = { workspace = true }
 nick-metrics = { workspace = true }
 nick-tracers = { workspace = true }
+nick-profiler = { workspace = true}
 
 [dependency-groups]
 dev = [
@@ -28,4 +30,5 @@ members = [
     "src/nick_logger",
     "src/nick_metrics",
     "src/nick_tracers",
+    "src/nick_profiler",
 ]

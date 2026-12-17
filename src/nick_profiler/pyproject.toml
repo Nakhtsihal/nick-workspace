@@ -1,0 +1,16 @@
+[project]
+name = "nick-profiler"
+version = "0.1.0"
+description = "Continuous application profiling with Grafana Pyroscope"
+readme = "README.md"
+authors = [
+    { name = "Nick Nakhtsihal", email = "nakhtsihal@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pyroscope-io>=2.0.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
