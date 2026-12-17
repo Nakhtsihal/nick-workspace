@@ -1,7 +1,7 @@
 [project]
-name = "simple-logger"
-version = "0.4.0"
-description = "Add your description here"
+name = "nick-tracers"
+version = "0.1.0"
+description = "OpenTelemetry tracing with optional AWS instrumentation"
 readme = "README.md"
 authors = [
     { name = "Nick Nakhtsihal", email = "nakhtsihal@gmail.com" }
@@ -18,7 +18,6 @@ aws = [
     "aiobotocore>=2.25.1",
     "opentelemetry-instrumentation-botocore>=0.62b0",
 ]
-
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]

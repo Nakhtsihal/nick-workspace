@@ -1,7 +1,7 @@
 from datetime import datetime
 import json
-from simple_logger.formatters import TextFormatter, JsonFormatter
-from simple_logger.levels import LogLevel
+from nick_logger.formatters import TextFormatter, JsonFormatter
+from nick_logger.levels import LogLevel
 
 
 def test_text_formatter():

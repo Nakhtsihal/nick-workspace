@@ -1,8 +1,8 @@
 import pytest
 from prometheus_client import CollectorRegistry
-from logger_metrics.backends.exporter import PrometheusExporter
-from logger_metrics.backends.prometheus import PrometheusBackend
-from logger_metrics.models import MetricDefinition
+from nick_metrics.backends.exporter import PrometheusExporter
+from nick_metrics.backends.prometheus import PrometheusBackend
+from nick_metrics.models import MetricDefinition
 from urllib.request import urlopen
 
 def test_exporter_rejects_double_start():

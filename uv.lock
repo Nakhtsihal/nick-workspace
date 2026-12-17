@@ -4,9 +4,10 @@ requires-python = ">=3.13"
 
 [manifest]
 members = [
-    "logger-metrics",
-    "simple-logger",
-    "simple-logger-workspace",
+    "nick-logger",
+    "nick-metrics",
+    "nick-tracers",
+    "nick-workspace",
 ]
 
 [[package]]
@@ -449,29 +450,6 @@ wheels = [
 ]
 
 [[package]]
-name = "logger-metrics"
-version = "0.1.0"
-source = { editable = "src/logger_metrics" }
-dependencies = [
-    { name = "prometheus-client" },
-    { name = "simple-logger" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "prometheus-client", specifier = ">=0.26.0" },
-    { name = "simple-logger", editable = "src/simple_logger" },
-]
-
-[package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=9.2.0" }]
-
-[[package]]
 name = "multidict"
 version = "7.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -588,6 +566,97 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/d9/33/1c927987e5700493261dcfc5cfde49f086550d104aed180099b54ba70c70/multidict-7.3.0-cp315-cp315t-win_arm64.whl", hash = "sha256:0aebbce539ddc55734906497433aecb4b3229d4729551818cbd04c0e72227483", size = 104313, upload-time = "2026-12-15T17:14:41.705Z" },
     { url = "https://files.pythonhosted.org/packages/ec/38/b3f8b95b76e9d02532d6fffce4ff475ab2e0968b9d25fbcb1041424f5fac/multidict-7.3.0-py3-none-any.whl", hash = "sha256:d1d864bdcc5bc0e1cbd1d0c2a4ade7ce7e5474955440a60fb1fd6d0196657fdb", size = 29875, upload-time = "2026-12-15T17:14:39.641Z" },
 ]
+
+[[package]]
+name = "nick-logger"
+version = "0.4.0"
+source = { editable = "src/nick_logger" }
+dependencies = [
+    { name = "opentelemetry-api" },
+    { name = "opentelemetry-exporter-otlp-proto-http" },
+    { name = "opentelemetry-sdk" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "opentelemetry-api", specifier = ">=1.46.1" },
+    { name = "opentelemetry-exporter-otlp-proto-http", specifier = ">=1.46.1" },
+    { name = "opentelemetry-sdk", specifier = ">=1.46.1" },
+]
+
+[[package]]
+name = "nick-metrics"
+version = "0.1.0"
+source = { editable = "src/nick_metrics" }
+dependencies = [
+    { name = "nick-logger" },
+    { name = "prometheus-client" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "nick-logger", editable = "src/nick_logger" },
+    { name = "prometheus-client", specifier = ">=0.26.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = ">=9.2.0" }]
+
+[[package]]
+name = "nick-tracers"
+version = "0.1.0"
+source = { editable = "src/nick_tracers" }
+dependencies = [
+    { name = "opentelemetry-api" },
+    { name = "opentelemetry-exporter-otlp-proto-http" },
+    { name = "opentelemetry-sdk" },
+]
+
+[package.optional-dependencies]
+aws = [
+    { name = "aiobotocore" },
+    { name = "opentelemetry-instrumentation-botocore" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aiobotocore", marker = "extra == 'aws'", specifier = ">=2.25.1" },
+    { name = "opentelemetry-api", specifier = ">=1.46.1" },
+    { name = "opentelemetry-exporter-otlp-proto-http", specifier = ">=1.46.1" },
+    { name = "opentelemetry-instrumentation-botocore", marker = "extra == 'aws'", specifier = ">=0.62b0" },
+    { name = "opentelemetry-sdk", specifier = ">=1.46.1" },
+]
+provides-extras = ["aws"]
+
+[[package]]
+name = "nick-workspace"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "nick-logger" },
+    { name = "nick-metrics" },
+    { name = "nick-tracers" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "nick-logger", editable = "src/nick_logger" },
+    { name = "nick-metrics", editable = "src/nick_metrics" },
+    { name = "nick-tracers", editable = "src/nick_tracers" },
+]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = ">=9.2.0" }]
 
 [[package]]
 name = "opentelemetry-api"
@@ -931,51 +1000,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179a
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl", hash = "sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0", size = 73075, upload-time = "2026-05-14T19:25:26.443Z" },
 ]
-
-[[package]]
-name = "simple-logger"
-version = "0.4.0"
-source = { editable = "src/simple_logger" }
-dependencies = [
-    { name = "opentelemetry-api" },
-    { name = "opentelemetry-exporter-otlp-proto-http" },
-    { name = "opentelemetry-sdk" },
-]
-
-[package.optional-dependencies]
-aws = [
-    { name = "aiobotocore" },
-    { name = "opentelemetry-instrumentation-botocore" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "aiobotocore", marker = "extra == 'aws'", specifier = ">=2.25.1" },
-    { name = "opentelemetry-api", specifier = ">=1.46.1" },
-    { name = "opentelemetry-exporter-otlp-proto-http", specifier = ">=1.46.1" },
-    { name = "opentelemetry-instrumentation-botocore", marker = "extra == 'aws'", specifier = ">=0.62b0" },
-    { name = "opentelemetry-sdk", specifier = ">=1.46.1" },
-]
-provides-extras = ["aws"]
-
-[[package]]
-name = "simple-logger-workspace"
-version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
-    { name = "simple-logger" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "simple-logger", editable = "src/simple_logger" }]
-
-[package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=9.2.0" }]
 
 [[package]]
 name = "six"

@@ -17,7 +17,7 @@ class OpenTelemetryBackend:
         exporter = OTLPLogExporter(endpoint=endpoint)
         processor = BatchLogRecordProcessor(exporter)
         self._provider.add_log_record_processor(processor)
-        self._logger = self._provider.get_logger("simple-logger")
+        self._logger = self._provider.get_logger("nick-logger")
 
     def emit(
             self,

@@ -17,5 +17,3 @@ wheels/
 
 # macOS
 .DS_Store
-
-/src/simple_logger/uv.lock

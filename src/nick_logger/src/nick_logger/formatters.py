@@ -2,7 +2,7 @@ import json
 from datetime import datetime
 from typing import Protocol
 
-from simple_logger.levels import LogLevel
+from nick_logger.levels import LogLevel
 
 class Formatter(Protocol):
 

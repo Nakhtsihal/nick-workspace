@@ -1,6 +1,6 @@
 from .interfaces import MetricsBackend, CounterMetric, GaugeMetric, HistogramMetric
 from .models import MetricDefinition
-from simple_logger import Logger
+from nick_logger import Logger
 
 
 

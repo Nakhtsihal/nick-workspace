@@ -1,6 +1,6 @@
 from prometheus_client import Counter, CollectorRegistry
-from logger_metrics.backends.prometheus import PrometheusCounter, PrometheusBackend
-from logger_metrics.models import MetricDefinition
+from nick_metrics.backends.prometheus import PrometheusCounter, PrometheusBackend
+from nick_metrics.models import MetricDefinition
 
 
 def test_counter_increment():

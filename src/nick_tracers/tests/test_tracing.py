@@ -1,5 +1,5 @@
 from unittest.mock import Mock, patch
-from simple_logger.tracing import OpenTelemetryTracingBackend
+from nick_tracers import OpenTelemetryTracingBackend
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.trace import get_current_span
 

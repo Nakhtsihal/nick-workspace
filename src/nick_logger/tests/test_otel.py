@@ -2,9 +2,9 @@ from unittest.mock import Mock
 import pytest
 
 from opentelemetry.logs import SeverityNumber
-from simple_logger.logger import Logger
-from simple_logger.levels import LogLevel
-from simple_logger.otel import OpenTelemetryBackend
+from nick_logger.logger import Logger
+from nick_logger.levels import LogLevel
+from nick_logger.otel import OpenTelemetryBackend
 
 def test_logger_emits_to_otel():
     backend = Mock(spec=OpenTelemetryBackend)

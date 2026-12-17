@@ -17,7 +17,7 @@ class OpenTelemetryTracingBackend:
         exporter = OTLPSpanExporter(endpoint=endpoint)
         processor = BatchSpanProcessor(exporter)
         self._provider.add_span_processor(processor)
-        self._tracer = self._provider.get_tracer("simple-logger")
+        self._tracer = self._provider.get_tracer("nick-logger")
         self._aws_instrumentor = None
         if instrument_aws:
             from opentelemetry.instrumentation.botocore import AiobotocoreInstrumentor

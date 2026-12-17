@@ -1,5 +1,5 @@
-from simple_logger import Logger, LogLevel, JsonFormatter
-from logger_metrics import Metrics, MetricDefinition, PrometheusBackend, PrometheusExporter
+from nick_logger import Logger, LogLevel, JsonFormatter
+from nick_metrics import Metrics, MetricDefinition, PrometheusBackend, PrometheusExporter
 from threading import Event
 
 def main() -> None:

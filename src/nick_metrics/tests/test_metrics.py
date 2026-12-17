@@ -1,7 +1,7 @@
-from logger_metrics.backends.prometheus import PrometheusBackend
-from logger_metrics.metrics import Metrics
-from logger_metrics.models import MetricDefinition
-from simple_logger import Logger, LogLevel, JsonFormatter
+from nick_metrics.backends.prometheus import PrometheusBackend
+from nick_metrics.metrics import Metrics
+from nick_metrics.models import MetricDefinition
+from nick_logger import Logger, LogLevel, JsonFormatter
 import json
 
 

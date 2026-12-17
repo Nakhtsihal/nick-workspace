@@ -1,8 +1,8 @@
 import json
 
-from simple_logger.levels import LogLevel
-from simple_logger.logger import Logger
-from simple_logger.formatters import JsonFormatter
+from nick_logger.levels import LogLevel
+from nick_logger.logger import Logger
+from nick_logger.formatters import JsonFormatter
 
 
 def test_info_below_min_level_is_hidden(capsys):

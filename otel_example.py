@@ -1,9 +1,9 @@
-from simple_logger import Logger
-from simple_logger.otel import OpenTelemetryBackend
-from simple_logger.levels import LogLevel
+from nick_logger import Logger
+from nick_logger.otel import OpenTelemetryBackend
+from nick_logger.levels import LogLevel
 
 backend = OpenTelemetryBackend(
-    service_name="simple-logger-test",
+    service_name="nick-logger-test",
     endpoint="http://localhost:4318/v1/logs",
 )
 logger = Logger(

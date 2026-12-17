@@ -1,4 +1,4 @@
-# Simple Logger Workspace
+# Nick Workspace
 
 A Python observability workspace providing centralized logging, application metrics, and distributed tracing.
 
@@ -6,8 +6,9 @@ A Python observability workspace providing centralized logging, application metr
 
 | Package | Version | Description |
 | --- | --- | --- |
-| simple-logger | 0.4.0 | Structured logging, OpenTelemetry logging and tracing, optional AWS instrumentation |
-| logger-metrics | 0.1.0 | Prometheus metrics and HTTP exporter |
+| nick-logger | 0.4.0 | Structured logging and OpenTelemetry log export |
+| nick-metrics | 0.1.0 | Prometheus metrics and HTTP exporter |
+| nick-tracers | 0.1.0 | OpenTelemetry tracing and optional AWS instrumentation |
 
 ## Requirements
 
@@ -30,11 +31,17 @@ uv sync --all-packages --all-extras
 ## Project Structure
 
 ```text
-simple-logger/
+nick-workspace/
 ├── src/
-│   ├── simple_logger/
-│   └── logger_metrics/
-├── tests/
+│   ├── nick_logger/
+│   │   ├── src/nick_logger/
+│   │   └── tests/
+│   ├── nick_metrics/
+│   │   ├── src/nick_metrics/
+│   │   └── tests/
+│   └── nick_tracers/
+│       ├── src/nick_tracers/
+│       └── tests/
 ├── example.py
 ├── metrics_example.py
 ├── otel_example.py
@@ -89,10 +96,11 @@ The OpenTelemetry examples require a running OTLP HTTP endpoint.
 ## Testing
 
 ```bash
-uv run --all-packages --all-extras python -m pytest -v
+uv run --all-packages --all-extras python -m pytest src -v
 ```
 
 ## Package Documentation
 
-- [Simple Logger](src/simple_logger/README.md)
-- [Logger Metrics](src/logger_metrics/README.md)
+- [Nick Logger](src/nick_logger/README.md)
+- [Nick Metrics](src/nick_metrics/README.md)
+- [Nick Tracers](src/nick_tracers/README.md)

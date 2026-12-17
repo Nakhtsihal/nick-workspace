@@ -1,4 +1,4 @@
-from simple_logger import Logger, JsonFormatter
+from nick_logger import Logger, JsonFormatter
 
 text_logger = Logger()
 json_logger = Logger(formatter=JsonFormatter())

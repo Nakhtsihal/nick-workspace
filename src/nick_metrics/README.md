@@ -1,17 +1,17 @@
-# logger-metrics
+# nick-metrics
 
 A Python package for metrics with labels, metadata, and structured logging.
 
 Supports Counter, Gauge, and Histogram metrics. The current backend uses
 Prometheus. A shared backend protocol allows additional implementations.
-The package shares a uv workspace with simple-logger.
+The package shares a uv workspace with nick-logger.
 
 ## Requirements
 
 - Python 3.13+
 - uv
 
-Run the commands below from the root of the simple-logger repository.
+Run the commands below from the root of the nick-workspace repository.
 
 ## Development setup
 
@@ -35,8 +35,8 @@ sums, and cumulative buckets.
 ```python
 from threading import Event
 
-from simple_logger import JsonFormatter, Logger, LogLevel
-from logger_metrics import (
+from nick_logger import JsonFormatter, Logger, LogLevel
+from nick_metrics import (
     MetricDefinition,
     Metrics,
     PrometheusBackend,
@@ -261,7 +261,7 @@ Open http://127.0.0.1:8000/metrics and press Ctrl+C to stop the application.
 Run both the logger and metrics test suites:
 
 ```bash
-uv run --all-packages python -m pytest tests src/logger_metrics/tests
+uv run --all-packages python -m pytest src/nick_logger/tests src/nick_metrics/tests
 ```
 
 The tests cover metric updates, labels, custom buckets, metadata, logging,

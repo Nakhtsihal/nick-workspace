@@ -1,5 +1,5 @@
 import pytest
-from logger_metrics.models import MetricDefinition
+from nick_metrics.models import MetricDefinition
 
 def test_metric_name_cannot_be_empty():
     with pytest.raises(ValueError):

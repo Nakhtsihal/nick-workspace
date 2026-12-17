@@ -1,7 +1,7 @@
 from time import sleep
-from simple_logger.tracing import OpenTelemetryTracingBackend
+from nick_tracers import OpenTelemetryTracingBackend
 
-backend = OpenTelemetryTracingBackend(service_name="simple-logger-tracing-test", endpoint="http://localhost:4318/v1/traces")
+backend = OpenTelemetryTracingBackend(service_name="nick-logger-tracing-test", endpoint="http://localhost:4318/v1/traces")
 
 try:
     with backend.start_span("main"):

@@ -1,16 +1,22 @@
 [project]
-name = "simple-logger-workspace"
+name = "nick-workspace"
 version = "0.1.0"
-description = "Workspace for developing and testing simple-logger"
+description = "Workspace for developing and testing reusable Python packages"
 readme = "README.md"
 authors = [
     { name = "Nick Nakhtsihal", email = "nakhtsihal@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = ["simple-logger"]
+dependencies = [
+    "nick-logger",
+    "nick-metrics",
+    "nick-tracers",
+]
 
 [tool.uv.sources]
-simple-logger = { workspace = true }
+nick-logger = { workspace = true }
+nick-metrics = { workspace = true }
+nick-tracers = { workspace = true }
 
 [dependency-groups]
 dev = [
@@ -19,6 +25,7 @@ dev = [
 
 [tool.uv.workspace]
 members = [
-    "src/simple_logger",
-    "src/logger_metrics"
+    "src/nick_logger",
+    "src/nick_metrics",
+    "src/nick_tracers",
 ]
